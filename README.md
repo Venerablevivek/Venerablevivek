@@ -78,9 +78,9 @@ Yoga instructor appointment booking system with:
 
 ## 📫 Connect With Me
 
-- 💼 LinkedIn: www.linkedin.com/in/vivek-chaudhary-dev
+- 💼 LinkedIn: [Vivek Chaudhary LinkedIn](https://www.linkedin.com/in/vivekchaudharyyy/)
 - 🌐 Portfolio: Coming Soon
-- 📧 Email: vivekchaudhary.dev@gmail.com
+- 📧 Email: venerablevivekchaudhary@gmail.com
 
 ---
 
