@@ -1,0 +1,12 @@
+{
+  "login": "Venerablevivek",
+  "name": "Vivek Chaudhary",
+  "minContributions": 100,
+  "skipForLanguages": ["passport-ocr-api"],
+  "projects": [
+    { "file": "careflow", "title": "CareFlow OS AI", "text": "Runs a clinic or hospital in one system, with every tenant’s data kept apart.", "label": "careflowosai.com", "color": "#f0127c" },
+    { "file": "ussmf", "title": "USSMF", "text": "Athletes apply, physicians review, and anyone can verify the certificate by QR.", "label": "ussmf.vercel.app", "color": "#1457ff" },
+    { "file": "clinora", "title": "Clinora AI", "text": "Turns symptoms and notes into a one-page visit brief, in English and Arabic.", "label": "cliniora-ai.vercel.app", "color": "#7a2cff" },
+    { "file": "retail-map", "title": "US retail map", "text": "134,000 stores on one map that only loads what you can see.", "label": "GitHub: retail-live", "color": "#00875a" }
+  ]
+}
