@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://careflowosai.com"><img src="assets/careflow.svg" width="416" alt="CareFlow OS AI: runs a clinic or hospital in one system"></a>
-<a href="https://ussmf.vercel.app"><img src="assets/ussmf.svg" width="416" alt="USSMF: medical fitness certificates for air sports, verified by QR"></a>
+<picture><img src="assets/keyframes.svg" width="416" alt="Keyframes Studio: online video editor with AI script and video generation"></picture>
 <a href="https://cliniora-ai.vercel.app"><img src="assets/clinora.svg" width="416" alt="Clinora AI: turns symptoms and notes into a one-page visit brief"></a>
 <a href="https://github.com/Venerablevivek/retail-live"><img src="assets/retail-map.svg" width="416" alt="US retail map: 134,000 stores on one map"></a>
 </p>

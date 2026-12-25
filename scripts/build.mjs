@@ -127,13 +127,18 @@ function heroPhone(s) {
     }).join('') + '</g>', MOTION);
 }
 
+// "icon": "play" is for projects without a link
+const ICONS = {
+  arrow: (c) => `<path d="M351 99l20-20M356 78h16v16" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  play: (c) => `<path d="M354 77v24l20-12z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`,
+};
 function ticket(p) {
   return svg(416, 178, `${p.title}. ${p.text}`, `<path d="M14 4H294a12 12 0 0 0 24 0H402a14 14 0 0 1 14 14V160a14 14 0 0 1-14 14H318a12 12 0 0 0-24 0H14a14 14 0 0 1-14-14V18A14 14 0 0 1 14 4z" fill="${p.color}"/>`
     + '<path d="M306 26v128" stroke="#fff" stroke-width="3" stroke-dasharray="0.1 9" stroke-linecap="round"/>'
     + text(20, 50, 23, p.title, `fill="#fff" font-family="${TITLE}"`)
     + wrap(p.text, 33).map((t, i) => text(20, 80 + i * 22, 16.5, t, 'fill="#fff"')).join('')
     + text(20, 155, 15, p.label, 'fill="#fff" font-weight="700"')
-    + `<circle cx="361" cy="89" r="28" fill="#fff"/><path d="M351 99l20-20M356 78h16v16" fill="none" stroke="${p.color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+    + `<circle cx="361" cy="89" r="28" fill="#fff"/>${ICONS[p.icon ?? 'arrow'](p.color)}`);
 }
 
 // ---------- write ----------
