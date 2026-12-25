@@ -127,18 +127,21 @@ function heroPhone(s) {
     }).join('') + '</g>', MOTION);
 }
 
-// "icon": "play" is for projects without a link
+// Icons are drawn around 0,0. Use "arrow" only for projects with a link.
 const ICONS = {
-  arrow: (c) => `<path d="M351 99l20-20M356 78h16v16" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-  play: (c) => `<path d="M354 77v24l20-12z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`,
+  arrow: '<path d="M-10 10l20-20M-5-11h16v16"/>',
+  play: '<path d="M-7-12v24l20-12z" fill="currentColor"/>',
+  lock: '<rect x="-12" y="-3" width="24" height="17" rx="3" fill="currentColor"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5"/>',
+  slides: '<rect x="-14" y="-12" width="28" height="19" rx="2.5"/><path d="M0 7v7M-7 14h14M-6 1v-3M0 1v-7M6 1v-5"/>',
 };
-function ticket(p) {
-  return svg(416, 178, `${p.title}. ${p.text}`, `<path d="M14 4H294a12 12 0 0 0 24 0H402a14 14 0 0 1 14 14V160a14 14 0 0 1-14 14H318a12 12 0 0 0-24 0H14a14 14 0 0 1-14-14V18A14 14 0 0 1 14 4z" fill="${p.color}"/>`
-    + '<path d="M306 26v128" stroke="#fff" stroke-width="3" stroke-dasharray="0.1 9" stroke-linecap="round"/>'
+function ticket(p, W = 416) {
+  const cut = W - 110, H = 178, max = W > 416 ? 74 : 33;
+  return svg(W, H, `${p.title}. ${p.text}`, `<path d="M14 4H${cut - 12}a12 12 0 0 0 24 0H${W - 14}a14 14 0 0 1 14 14V160a14 14 0 0 1-14 14H${cut + 12}a12 12 0 0 0-24 0H14a14 14 0 0 1-14-14V18A14 14 0 0 1 14 4z" fill="${p.color}"/>`
+    + `<path d="M${cut} 26v128" stroke="#fff" stroke-width="3" stroke-dasharray="0.1 9" stroke-linecap="round"/>`
     + text(20, 50, 23, p.title, `fill="#fff" font-family="${TITLE}"`)
-    + wrap(p.text, 33).map((t, i) => text(20, 80 + i * 22, 16.5, t, 'fill="#fff"')).join('')
+    + wrap(p.text, max).map((t, i) => text(20, 80 + i * 22, 16.5, t, 'fill="#fff"')).join('')
     + text(20, 155, 15, p.label, 'fill="#fff" font-weight="700"')
-    + `<circle cx="361" cy="89" r="28" fill="#fff"/>${ICONS[p.icon ?? 'arrow'](p.color)}`);
+    + `<circle cx="${W - 55}" cy="89" r="28" fill="#fff"/><g transform="translate(${W - 55} 89)" color="${p.color}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${ICONS[p.icon ?? 'arrow']}</g>`);
 }
 
 // ---------- write ----------
@@ -148,5 +151,8 @@ mkdirSync(out, { recursive: true });
 const save = (name, s) => writeFileSync(new URL(name + '.svg', out), s);
 save('hero', heroWide(stats));
 save('hero-phone', heroPhone(stats));
-cfg.projects.forEach((p) => save(p.file, ticket(p)));
+for (const p of cfg.projects) {
+  save(p.file, ticket(p));
+  if (p.wide) save(p.file + '-wide', ticket(p, 836));
+}
 console.log(stats);

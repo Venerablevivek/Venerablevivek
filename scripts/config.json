@@ -6,7 +6,8 @@
   "projects": [
     { "file": "careflow", "title": "CareFlow OS AI", "text": "Runs a clinic or hospital in one system, with every tenant’s data kept apart.", "label": "careflowosai.com", "color": "#f0127c" },
     { "file": "keyframes", "title": "Keyframes Studio", "text": "Edit videos online, with AI that writes the script and generates the clips.", "label": "AI video editor", "color": "#1457ff", "icon": "play" },
-    { "file": "clinora", "title": "Clinora AI", "text": "Turns symptoms and notes into a one-page visit brief, in English and Arabic.", "label": "cliniora-ai.vercel.app", "color": "#7a2cff" },
-    { "file": "retail-map", "title": "US retail map", "text": "134,000 stores on one map that only loads what you can see.", "label": "GitHub: retail-live", "color": "#00875a" }
+    { "file": "vault", "title": "Vault", "text": "Share files with expiry dates, passwords and a record of who opened them.", "label": "Secure file sharing", "color": "#7a2cff", "icon": "lock" },
+    { "file": "retail-map", "title": "US retail map", "text": "134,000 stores on one map that only loads what you can see.", "label": "GitHub: retail-live", "color": "#00875a" },
+    { "file": "briefdeck", "title": "BriefDeck", "text": "Turns a client brief into a branded PowerPoint you can still edit, using AI and n8n workflows.", "label": "AI presentation maker", "color": "#d13f00", "icon": "slides", "wide": true }
   ]
 }
